@@ -1,0 +1,51 @@
+writeLines(
+  '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>NBA Cup Participation</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: white;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="graphic"
+    title="NBA All-Star Cup participation">
+  </iframe>
+  <script>
+    const frame = document.getElementById("graphic");
+    const mobile = window.matchMedia("(max-width: 600px)");
+
+    function resizeGraphic() {
+      const file = mobile.matches
+        ? "nba_cup_participation_mobile.html"
+        : "nba_cup_participation.html";
+
+      if (frame.getAttribute("src") !== file) {
+        frame.src = file;
+      }
+
+      frame.style.height = mobile.matches
+        ? `${window.innerWidth * 15 / 4}px`
+        : `${window.innerWidth * 6.5 / 12}px`;
+    }
+
+    resizeGraphic();
+    window.addEventListener("resize", resizeGraphic);
+  </script>
+</body>
+</html>',
+  "index.html"
+)
